@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-11-13",
+    "version": "2026-11-12",
+    "changes": [
+      {
+        "type": "new",
+        "uuid": "one_arm_baryonyx",
+        "name": "One Arm Baryonyx",
+        "rarity": "omega"
+      },
+      {
+        "type": "new",
+        "uuid": "ovinnonyx",
+        "name": "Ovinnonyx",
+        "rarity": "apex"
+      },
+      {
+        "type": "updated",
+        "uuid": "imperatosuchus",
+        "name": "Imperatosuchus",
+        "stats": {
+          "health": [
+            4650,
+            4950
+          ],
+          "damage": [
+            1350,
+            1500
+          ]
+        }
+      }
+    ]
+  },
+  {
     "date": "2026-10-16",
     "version": "2026-10-15",
     "changes": [

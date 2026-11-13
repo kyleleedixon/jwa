@@ -6752,7 +6752,6 @@
     "hybrid_type": "hybrid",
     "specialty": [
       "has_special_active_ability",
-      "has_special_passive_ability",
       "has_swap_in_ability",
       "has_on_escape_ability",
       "has_counter_ability",
@@ -31585,7 +31584,6 @@
     "hybrid_type": "non_hybrid",
     "specialty": [
       "has_special_active_ability",
-      "has_special_passive_ability",
       "has_on_escape_ability",
       "has_alert_ability",
       "priority_non_damage",
@@ -35579,7 +35577,6 @@
     "hybrid_type": "hybrid",
     "specialty": [
       "has_special_active_ability",
-      "has_special_passive_ability",
       "has_counter_ability",
       "target_team",
       "target_all_opponents",
@@ -66106,7 +66103,8 @@
       "has_special_active_ability",
       "has_on_escape_ability",
       "has_counter_ability",
-      "priority_non_damage",
+      "priority_damage",
+      "priority_last_damage",
       "heal",
       "stun",
       "bypass_armor",
@@ -66120,8 +66118,8 @@
     "dna_source": [
       "raid"
     ],
-    "health": 4650,
-    "damage": 1350,
+    "health": 4950,
+    "damage": 1500,
     "speed": 112,
     "armor": 25,
     "crit": 15,
@@ -66178,7 +66176,7 @@
         "type": "regular",
         "delay": 0,
         "cooldown": 1,
-        "priority": 0,
+        "priority": 1,
         "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/impact_bypass_armor_wound_speed_debuff.png",
         "effects": [
           {
@@ -66214,7 +66212,7 @@
         "type": "regular",
         "delay": 0,
         "cooldown": 2,
-        "priority": 1,
+        "priority": 0,
         "icon": "https://cdn.paleo.gg/games/images/move/regular/359e342a76afa624bbe38ed212693756.png",
         "effects": [
           {
@@ -66224,7 +66222,7 @@
           {
             "action": "heal",
             "target": "self",
-            "multiplier": 1.5
+            "multiplier": 2
           },
           {
             "action": "remove_all_neg",
@@ -66236,7 +66234,7 @@
             "multiplier": 0.5,
             "duration": [
               2,
-              2
+              4
             ]
           },
           {
@@ -66244,6 +66242,14 @@
             "target": "fastest",
             "duration": [
               1
+            ]
+          },
+          {
+            "action": "dot",
+            "target": "fastest",
+            "multiplier": 0.25,
+            "duration": [
+              2
             ]
           },
           {
@@ -66261,14 +66267,9 @@
         "type": "regular",
         "delay": 1,
         "cooldown": 2,
-        "priority": 0,
+        "priority": -1,
         "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/rampage_vulnerable.png",
         "effects": [
-          {
-            "action": "attack",
-            "target": "highest_hp",
-            "multiplier": 2
-          },
           {
             "action": "vulner",
             "target": "highest_hp",
@@ -66277,6 +66278,15 @@
               2,
               2
             ]
+          },
+          {
+            "action": "bypass_armor",
+            "target": "highest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "highest_hp",
+            "multiplier": 2
           }
         ]
       },
@@ -66362,10 +66372,10 @@
       67,
       50,
       100,
+      25,
       0,
       0,
-      0,
-      0
+      25
     ],
     "enhancements": [
       {
@@ -68812,6 +68822,7 @@
       "has_counter_ability",
       "has_alert_ability",
       "priority_damage",
+      "priority_last_non_damage",
       "target_all_opponents",
       "bypass_armor",
       "bypass_dodge",
@@ -68917,7 +68928,7 @@
         "type": "regular",
         "delay": 0,
         "cooldown": 2,
-        "priority": 0,
+        "priority": -1,
         "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/neonrecharge.png",
         "effects": [
           {
@@ -77624,7 +77635,6 @@
     "size": "small",
     "hybrid_type": "non_hybrid",
     "specialty": [
-      "has_special_active_ability",
       "has_counter_ability",
       "priority_non_damage",
       "rend",
@@ -86229,7 +86239,6 @@
     "size": "medium",
     "hybrid_type": "non_hybrid",
     "specialty": [
-      "has_special_active_ability",
       "has_counter_ability",
       "priority_damage",
       "bypass_armor",
@@ -89108,6 +89117,443 @@
     }
   },
   {
+    "uuid": "one_arm_baryonyx",
+    "name": "One Arm Baryonyx",
+    "rarity": "omega",
+    "class": "wild_card",
+    "size": "large",
+    "hybrid_type": "non_hybrid",
+    "specialty": [
+      "has_special_active_ability",
+      "has_swap_in_ability",
+      "has_on_escape_ability",
+      "has_counter_ability",
+      "has_alert_ability",
+      "priority_damage",
+      "heal",
+      "stun",
+      "bypass_armor",
+      "dodge",
+      "damage_increase",
+      "crit_increase",
+      "speed_increase",
+      "hot_contextual",
+      "damage_decrease",
+      "speed_decrease",
+      "dot"
+    ],
+    "dna_source": [
+      "none"
+    ],
+    "health": 1150,
+    "damage": 385,
+    "speed": 109,
+    "armor": 5,
+    "crit": 5,
+    "critm": 125,
+    "version": "v3.23",
+    "description": "A renowned yet maimed combatant of an illegal underground dinosaur fighting ring, the One Arm Baryonyx was thankfully freed during the fracas in Malta. Despite its numerous injuries, it remains an extremely dangerous creature to encounter in the wild.",
+    "ingredients": [],
+    "hybrids": [],
+    "image": "https://cdn.paleo.gg/games/jwa/images/creature/one_arm_baryonyx.png",
+    "moves": [
+      {
+        "uuid": "3d02467c748dec84d8a8d52db9758ed9",
+        "name": "Vicious Fierce Strike",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/3d02467c748dec84d8a8d52db9758ed9.png",
+        "effects": [
+          {
+            "action": "damage_increase",
+            "target": "self",
+            "multiplier": 0.25,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "crit_increase",
+            "target": "self",
+            "multiplier": 0.5,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "remove_vulner",
+            "target": "self"
+          },
+          {
+            "action": "remove_shield",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "remove_taunt",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "lowest_hp",
+            "multiplier": 1
+          }
+        ]
+      },
+      {
+        "uuid": "8df7bda07f038cb4fbfc2b5687a0a3fe",
+        "name": "Devouring Takedown",
+        "type": "regular",
+        "delay": 1,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/8df7bda07f038cb4fbfc2b5687a0a3fe.png",
+        "effects": [
+          {
+            "action": "remove_shield",
+            "target": "highest_hp"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "highest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "highest_hp",
+            "multiplier": 2
+          },
+          {
+            "action": "hot_contextual",
+            "target": "self",
+            "multiplier": 0.75,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "ot__20cabd9ec4b50ef46a9ced8e9dce00c8_dd16898a32358514c9e828e802605e5b__50",
+        "name": "Prosthetic Demise",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/prostheticdemise.png",
+        "effects": [
+          {
+            "action": "remove_dodge",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "crit_increase",
+            "target": "self",
+            "multiplier": 0.2,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "bypass_armor",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1.5
+          },
+          {
+            "action": "stun",
+            "target": "highest_dmg",
+            "duration": [
+              1
+            ]
+          },
+          {
+            "action": "dot",
+            "target": "highest_dmg",
+            "multiplier": 0.25,
+            "duration": [
+              2
+            ]
+          }
+        ],
+        "if_alert": {
+          "threshold": 50,
+          "priority": 1,
+          "delay": 1,
+          "cooldown": 2,
+          "effects": [
+            {
+              "action": "crit_increase",
+              "target": "self",
+              "multiplier": 0.2,
+              "duration": [
+                2,
+                4
+              ]
+            },
+            {
+              "action": "crit_increase",
+              "target": "self",
+              "multiplier": 1,
+              "duration": [
+                0
+              ]
+            },
+            {
+              "action": "bypass_armor",
+              "target": "highest_dmg"
+            },
+            {
+              "action": "attack",
+              "target": "highest_dmg",
+              "multiplier": 2.5
+            },
+            {
+              "action": "remove_shield",
+              "target": "highest_dmg"
+            },
+            {
+              "action": "stun",
+              "target": "highest_dmg",
+              "duration": [
+                1
+              ]
+            },
+            {
+              "action": "dot",
+              "target": "highest_dmg",
+              "multiplier": 0.4,
+              "duration": [
+                3
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "uuid": "f9e7d5abd8900a6418e262f5677902bf",
+        "name": "Jab And Weave",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 1,
+        "priority": 1,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/harassingpecktoevasivestance.png",
+        "effects": [
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "speed_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1
+          },
+          {
+            "action": "dodge",
+            "target": "self",
+            "multiplier": 0.67,
+            "duration": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "544b84865fc84e24face2c7fb75aab8c",
+        "name": "Shattering Devour Counter Strike",
+        "type": "counter",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/544b84865fc84e24face2c7fb75aab8c.png",
+        "effects": [
+          {
+            "action": "remove_shield",
+            "target": "attacker"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "attacker"
+          },
+          {
+            "action": "attack",
+            "target": "attacker",
+            "multiplier": 1
+          },
+          {
+            "action": "hot_contextual",
+            "target": "self",
+            "multiplier": 0.4,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "9672ababeb75585469e911f10412ebf3",
+        "name": "Swap In Definite Strike",
+        "type": "swap_in",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/swap_in_definite_strike.png",
+        "effects": [
+          {
+            "action": "swap_prevent",
+            "target": "self",
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "remove_cloak",
+            "target": "most_pos"
+          },
+          {
+            "action": "remove_dodge",
+            "target": "most_pos"
+          },
+          {
+            "action": "remove_shield",
+            "target": "most_pos"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "most_pos"
+          },
+          {
+            "action": "attack",
+            "target": "most_pos",
+            "multiplier": 1
+          }
+        ]
+      },
+      {
+        "uuid": "14b82f01b06290045a8b34794bf345c3",
+        "name": "Anger On Escape",
+        "type": "on_escape",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/14b82f01b06290045a8b34794bf345c3.png",
+        "effects": [
+          {
+            "action": "remove_damage_decrease",
+            "target": "self"
+          },
+          {
+            "action": "heal",
+            "target": "self",
+            "multiplier": 1.5
+          },
+          {
+            "action": "speed_increase",
+            "target": "self",
+            "multiplier": 0.33,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "damage_increase",
+            "target": "self",
+            "multiplier": 0.33,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "crit_increase",
+            "target": "self",
+            "multiplier": 0.33,
+            "duration": [
+              2,
+              4
+            ]
+          }
+        ]
+      }
+    ],
+    "resistance": [
+      50,
+      85,
+      50,
+      25,
+      50,
+      33,
+      0,
+      0,
+      80,
+      0,
+      100,
+      100,
+      0
+    ],
+    "move_unlock_lv": {
+      "9672ababeb75585469e911f10412ebf3": 6,
+      "ot__20cabd9ec4b50ef46a9ced8e9dce00c8_dd16898a32358514c9e828e802605e5b__50": 11,
+      "544b84865fc84e24face2c7fb75aab8c": 16,
+      "f9e7d5abd8900a6418e262f5677902bf": 21
+    },
+    "points": {
+      "cap": {
+        "health": 5925,
+        "damage": 2870,
+        "speed": 125,
+        "armor": 15,
+        "crit": 25,
+        "critm": 155
+      },
+      "delta": {
+        "health": 25,
+        "damage": 35,
+        "speed": 1,
+        "armor": 1,
+        "crit": 1,
+        "critm": 1
+      },
+      "pcap": {
+        "health": 191,
+        "damage": 71,
+        "speed": 16,
+        "armor": 10,
+        "crit": 20,
+        "critm": 30
+      }
+    }
+  },
+  {
     "uuid": "ophiacodon",
     "name": "Ophiacodon",
     "rarity": "common",
@@ -89981,7 +90427,9 @@
       "oviraptor_gen_2",
       "tyrannolophosaur"
     ],
-    "hybrids": [],
+    "hybrids": [
+      "ovinnonyx"
+    ],
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/ovinnolophosaurus.png",
     "moves": [
       {
@@ -90438,6 +90886,411 @@
         "rwd": {
           "type": "moves_reactive",
           "value": "ra__e9f98761b107f2d4688002206e0bab23"
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ovinnonyx",
+    "name": "Ovinnonyx",
+    "rarity": "apex",
+    "class": "cunning_fierce",
+    "size": "small",
+    "hybrid_type": "mega_hybrid",
+    "specialty": [
+      "has_special_active_ability",
+      "has_special_passive_ability",
+      "has_on_escape_ability",
+      "has_counter_ability",
+      "priority_damage",
+      "target_all_opponents",
+      "group_attack",
+      "rend",
+      "bypass_armor",
+      "bypass_alert",
+      "group_bypass_alert",
+      "dodge",
+      "crit_increase",
+      "speed_increase",
+      "damage_decrease",
+      "heal_decrease",
+      "swap_prevent",
+      "dot",
+      "resistance_decrease_all",
+      "group_resistance_decrease_all",
+      "nullify",
+      "heal"
+    ],
+    "dna_source": [
+      "none"
+    ],
+    "health": 4350,
+    "damage": 1600,
+    "speed": 131,
+    "armor": 0,
+    "crit": 25,
+    "critm": 150,
+    "version": "v3.23",
+    "description": "If seeing its ancestor Ovinnolophosaurus is a sign of luck, then seeing Ovinnonyx is a sign of a miracle. These nocturnal hunters are easily identified by the red streak in their scales and its dorsal fin, but good luck ever seeing one in the wild. They are so rare that the result of their feasting frenzies are attributed to cryptid sightings!",
+    "ingredients": [
+      "ovinnolophosaurus",
+      "spinonyx"
+    ],
+    "hybrids": [],
+    "image": "https://cdn.paleo.gg/games/jwa/images/creature/ovinnonyx.png",
+    "moves": [
+      {
+        "uuid": "03cdb101956e3104285fd705f6e13492",
+        "name": "Instant Fierce Strike",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 1,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/fierce_strike_bypass_shield_scrub_cleanse.png",
+        "effects": [
+          {
+            "action": "remove_vulner",
+            "target": "self"
+          },
+          {
+            "action": "remove_shield",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "remove_taunt",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "lowest_hp",
+            "multiplier": 1
+          }
+        ]
+      },
+      {
+        "uuid": "2d221d2815f8970489ad238dfb1257c5",
+        "name": "Nullifying Group Afflicting Impact",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/2d221d2815f8970489ad238dfb1257c5.png",
+        "effects": [
+          {
+            "action": "resistance_decrease_all",
+            "target": "all_opponents",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "remove_all_pos",
+            "target": "all_opponents"
+          },
+          {
+            "action": "bypass_alert",
+            "target": "all_opponents"
+          },
+          {
+            "action": "attack",
+            "target": "all_opponents",
+            "multiplier": 1.5
+          }
+        ]
+      },
+      {
+        "uuid": "c7b42f960a57410ca96aac3c8b6c6f5b",
+        "name": "Evasive Armor Piercing Rampage",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/c7b42f960a57410ca96aac3c8b6c6f5b.png",
+        "effects": [
+          {
+            "action": "dodge",
+            "target": "self",
+            "multiplier": 0.67,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "remove_vulner",
+            "target": "self"
+          },
+          {
+            "action": "remove_dodge",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "remove_cloak",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "damage_decrease",
+            "target": "lowest_hp",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "bypass_armor",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "lowest_hp",
+            "multiplier": 2
+          }
+        ]
+      },
+      {
+        "uuid": "9f65b9e6ebe77a5479ce4750dd2765f3",
+        "name": "Rapid Definite Rending Takedown",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/9f65b9e6ebe77a5479ce4750dd2765f3.png",
+        "effects": [
+          {
+            "action": "remove_cloak",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "remove_dodge",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "remove_shield",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "remove_taunt",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "rend",
+            "target": "lowest_hp",
+            "multiplier": 0.75
+          }
+        ]
+      },
+      {
+        "uuid": "1e784db0afe1435c85ae562a242e56c4",
+        "name": "Counter Hemorrhage",
+        "type": "counter",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/1e784db0afe1435c85ae562a242e56c4.png",
+        "effects": [
+          {
+            "action": "speed_increase",
+            "target": "self",
+            "multiplier": 0.3,
+            "duration": [
+              1
+            ]
+          },
+          {
+            "action": "heal_decrease",
+            "target": "attacker",
+            "multiplier": 0.25,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "dot",
+            "target": "attacker",
+            "multiplier": 0.25,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "74409167ca973e2428f99bd56cff4c91",
+        "name": "Dodging Critical Obstruction",
+        "type": "on_escape",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/74409167ca973e2428f99bd56cff4c91.png",
+        "effects": [
+          {
+            "action": "dodge",
+            "target": "self",
+            "multiplier": 0.667,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "crit_increase",
+            "target": "self",
+            "multiplier": 0.5,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "swap_prevent",
+            "target": "escapee",
+            "duration": [
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "ra__e3704a6b469bd664097ae3eb7b078db3",
+        "name": "Enhancement",
+        "type": "reactive",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/swap_in_heal_x1.png",
+        "effects": [
+          {
+            "action": "heal",
+            "target": "self",
+            "multiplier": 1
+          }
+        ]
+      }
+    ],
+    "resistance": [
+      100,
+      100,
+      0,
+      50,
+      100,
+      50,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enhancements": [
+      {
+        "cost": 100,
+        "req": [
+          [
+            "catalyst_minor",
+            360
+          ],
+          [
+            "coins",
+            150000
+          ]
+        ],
+        "rwd": {
+          "type": "speed",
+          "value": 2
+        }
+      },
+      {
+        "cost": 150,
+        "req": [
+          [
+            "catalyst_minor",
+            1300
+          ],
+          [
+            "catalyst",
+            430
+          ],
+          [
+            "coins",
+            200000
+          ]
+        ],
+        "rwd": {
+          "type": "health",
+          "value": 110
+        }
+      },
+      {
+        "cost": 200,
+        "req": [
+          [
+            "catalyst_minor",
+            1080
+          ],
+          [
+            "catalyst",
+            1620
+          ],
+          [
+            "coins",
+            250000
+          ]
+        ],
+        "rwd": {
+          "type": "boost_max",
+          "value": 2
+        }
+      },
+      {
+        "cost": 250,
+        "req": [
+          [
+            "catalyst",
+            1940
+          ],
+          [
+            "catalyst_major",
+            650
+          ],
+          [
+            "coins",
+            300000
+          ]
+        ],
+        "rwd": {
+          "type": "damage",
+          "value": 110
+        }
+      },
+      {
+        "cost": 300,
+        "req": [
+          [
+            "coins",
+            400000
+          ],
+          [
+            "catalyst_major",
+            1540
+          ],
+          [
+            "catalyst",
+            1020
+          ]
+        ],
+        "rwd": {
+          "type": "moves_reactive",
+          "value": "ra__e3704a6b469bd664097ae3eb7b078db3"
         }
       }
     ]
@@ -92438,13 +93291,14 @@
       "heal",
       "group_heal",
       "heal_pct",
+      "bypass_armor",
+      "group_bypass_armor",
       "bypass_dodge",
       "group_bypass_dodge",
       "bypass_alert",
       "group_bypass_alert",
       "shield",
       "damage_increase",
-      "group_damage_increase",
       "armor_increase",
       "damage_decrease",
       "group_damage_decrease",
@@ -92616,6 +93470,10 @@
             "target": "all_opponents"
           },
           {
+            "action": "bypass_armor",
+            "target": "all_opponents"
+          },
+          {
             "action": "bypass_dodge",
             "target": "all_opponents"
           },
@@ -92673,34 +93531,28 @@
         ]
       },
       {
-        "uuid": "d7302bbdc83fca146a033de931c5b2bb",
-        "name": "Ferocious Counter Healing Strike",
+        "uuid": "c88bb9e313651c645afc5e6c9d732ff9",
+        "name": "Medium Ferocious Piercing Counter",
         "type": "counter",
         "delay": 0,
         "cooldown": 0,
         "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/images/move/regular/d7302bbdc83fca146a033de931c5b2bb.png",
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/c88bb9e313651c645afc5e6c9d732ff9.png",
         "effects": [
           {
             "action": "damage_increase",
-            "target": "team",
-            "multiplier": 0.15,
+            "target": "self",
+            "multiplier": 0.25,
             "duration": [
-              1,
-              1
+              2
             ]
           },
           {
-            "action": "remove_damage_decrease",
-            "target": "self"
-          },
-          {
-            "action": "heal",
-            "target": "self",
-            "multiplier": 0.5
-          },
-          {
             "action": "remove_shield",
+            "target": "attacker"
+          },
+          {
+            "action": "bypass_armor",
             "target": "attacker"
           },
           {
@@ -92710,7 +93562,7 @@
           {
             "action": "attack",
             "target": "attacker",
-            "multiplier": 1
+            "multiplier": 0.5
           }
         ]
       },
@@ -95161,18 +96013,18 @@
             ]
           },
           {
-            "action": "damage_increase",
-            "target": "self",
-            "multiplier": 0.15,
+            "action": "armor_increase",
+            "target": "team",
+            "multiplier": 0.1,
             "duration": [
               2,
               4
             ]
           },
           {
-            "action": "armor_increase",
-            "target": "team",
-            "multiplier": 0.1,
+            "action": "damage_increase",
+            "target": "self",
+            "multiplier": 0.15,
             "duration": [
               2,
               4
@@ -95213,18 +96065,18 @@
               ]
             },
             {
-              "action": "damage_increase",
-              "target": "self",
-              "multiplier": 0.2,
+              "action": "armor_increase",
+              "target": "team",
+              "multiplier": 0.15,
               "duration": [
                 2,
                 4
               ]
             },
             {
-              "action": "armor_increase",
-              "target": "team",
-              "multiplier": 0.15,
+              "action": "damage_increase",
+              "target": "self",
+              "multiplier": 0.2,
               "duration": [
                 2,
                 4
@@ -95257,21 +96109,17 @@
         "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/thresholdswapinpreciserampage.png",
         "effects": [
           {
-            "action": "bypass_alert",
-            "target": "all_opponents"
-          },
-          {
             "action": "bypass_armor",
-            "target": "all_opponents"
+            "target": "lowest_hp"
           },
           {
             "action": "bypass_dodge",
-            "target": "all_opponents"
+            "target": "lowest_hp"
           },
           {
             "action": "attack",
-            "target": "all_opponents",
-            "multiplier": 1.5
+            "target": "lowest_hp",
+            "multiplier": 1
           },
           {
             "action": "swap_prevent",
@@ -95288,6 +96136,14 @@
           "cooldown": 0,
           "effects": [
             {
+              "action": "remove_shield",
+              "target": "all_opponents"
+            },
+            {
+              "action": "bypass_alert",
+              "target": "all_opponents"
+            },
+            {
               "action": "bypass_armor",
               "target": "all_opponents"
             },
@@ -95298,11 +96154,7 @@
             {
               "action": "attack",
               "target": "all_opponents",
-              "multiplier": 2.5
-            },
-            {
-              "action": "remove_shield",
-              "target": "all_opponents"
+              "multiplier": 2
             },
             {
               "action": "swap_prevent",
@@ -106120,10 +106972,13 @@
       "has_special_passive_ability",
       "has_on_escape_ability",
       "has_counter_ability",
+      "priority_damage",
+      "priority_non_damage",
       "target_all_opponents",
       "group_attack",
       "heal_pct",
       "stun",
+      "bypass_dodge",
       "shield",
       "armor_increase",
       "taunt",
@@ -106154,42 +107009,21 @@
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/rajadotholus.png",
     "moves": [
       {
-        "uuid": "b132b9da9aff077488f4a71e8c264b6f",
-        "name": "Slowing Resilient Strike",
+        "uuid": "323a49677f3b5f44aa8902d4a4fd16a5",
+        "name": "Instant Decelerating Precision",
         "type": "regular",
         "delay": 0,
         "cooldown": 0,
-        "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/damage_remove_dodge_vulnerable_slow.png",
+        "priority": 1,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/323a49677f3b5f44aa8902d4a4fd16a5.png",
         "effects": [
           {
-            "action": "remove_damage_decrease",
-            "target": "self"
-          },
-          {
-            "action": "remove_dodge",
-            "target": "fastest"
-          },
-          {
-            "action": "remove_cloak",
-            "target": "fastest"
-          },
-          {
-            "action": "remove_speed_increase",
-            "target": "fastest"
-          },
-          {
-            "action": "attack",
-            "target": "fastest",
-            "multiplier": 1
-          },
-          {
-            "action": "vulner",
-            "target": "fastest",
+            "action": "shield",
+            "target": "self",
             "multiplier": 0.5,
             "duration": [
-              2,
-              1
+              1,
+              4
             ]
           },
           {
@@ -106197,9 +107031,18 @@
             "target": "fastest",
             "multiplier": 0.5,
             "duration": [
-              2,
-              4
+              3,
+              3
             ]
+          },
+          {
+            "action": "bypass_dodge",
+            "target": "fastest"
+          },
+          {
+            "action": "attack",
+            "target": "fastest",
+            "multiplier": 1
           }
         ]
       },
@@ -106209,7 +107052,7 @@
         "type": "regular",
         "delay": 0,
         "cooldown": 2,
-        "priority": 0,
+        "priority": 1,
         "icon": "https://cdn.paleo.gg/games/images/move/regular/1162baf632c3a7848ba27b596ee4b7d3.png",
         "effects": [
           {
@@ -106419,9 +107262,9 @@
       75,
       75,
       0,
-      0,
+      25,
       100,
-      0,
+      25,
       0,
       0
     ],
@@ -113948,6 +114791,7 @@
     "specialty": [
       "has_special_active_ability",
       "has_on_escape_ability",
+      "priority_non_damage",
       "target_all_opponents",
       "group_attack",
       "heal_pct",
@@ -114024,7 +114868,7 @@
         "type": "regular",
         "delay": 0,
         "cooldown": 2,
-        "priority": 0,
+        "priority": 1,
         "icon": "https://cdn.paleo.gg/games/images/move/regular/1162baf632c3a7848ba27b596ee4b7d3.png",
         "effects": [
           {
@@ -121957,7 +122801,8 @@
       "baryonyx_gen_2"
     ],
     "hybrids": [
-      "erlikospyx"
+      "erlikospyx",
+      "ovinnonyx"
     ],
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/spinonyx.png",
     "moves": [
