@@ -14134,7 +14134,6 @@
     "hybrid_type": "giga_hybrid",
     "specialty": [
       "has_special_active_ability",
-      "has_special_passive_ability",
       "has_swap_in_ability",
       "has_counter_ability",
       "priority_non_damage",
@@ -38143,22 +38142,14 @@
       "has_counter_ability",
       "priority_damage",
       "priority_last_non_damage",
-      "target_all_opponents",
-      "group_attack",
       "heal",
-      "bypass_dodge",
-      "group_bypass_dodge",
-      "bypass_alert",
-      "group_bypass_alert",
+      "heal_pct",
+      "bypass_armor",
       "shield",
-      "dodge",
       "damage_increase",
       "speed_increase",
-      "armor_increase",
+      "hot_contextual",
       "damage_decrease",
-      "group_damage_decrease",
-      "crit_decrease",
-      "group_crit_decrease",
       "speed_decrease",
       "vulner",
       "swap_prevent",
@@ -38169,11 +38160,11 @@
     "dna_source": [
       "none"
     ],
-    "health": 4875,
-    "damage": 1455,
-    "speed": 117,
-    "armor": 10,
-    "crit": 5,
+    "health": 5000,
+    "damage": 1675,
+    "speed": 122,
+    "armor": 15,
+    "crit": 20,
     "critm": 125,
     "version": "v3.22",
     "description": "This Cryolophosaurus teal variant is primed for battle! It is significantly louder than the usual Cryolophosaurus, and its tail wags indicate what it will do next!",
@@ -38182,18 +38173,58 @@
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/cryolophosaurus_mattel.png",
     "moves": [
       {
-        "uuid": "ca82d33b318249140903d3b7adde55d9",
-        "name": "Protective Advance",
+        "uuid": "4bb95ea05815e304d87f260a89dbf9f5",
+        "name": "Fierce Devouring Cleanse",
         "type": "regular",
         "delay": 0,
         "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/bypass_shield_cleanse_devour.png",
+        "effects": [
+          {
+            "action": "remove_shield",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "lowest_hp",
+            "multiplier": 1
+          },
+          {
+            "action": "hot_contextual",
+            "target": "self",
+            "multiplier": 0.2,
+            "duration": [
+              1
+            ]
+          },
+          {
+            "action": "remove_taunt",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "remove_all_neg",
+            "target": "self"
+          }
+        ]
+      },
+      {
+        "uuid": "271465692cb510e4aa23113b2e6b3c58",
+        "name": "Instant Shield Impact",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 1,
         "priority": 1,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/strike_shield_armor_buff.png",
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/271465692cb510e4aa23113b2e6b3c58.png",
         "effects": [
           {
             "action": "attack",
-            "target": "fastest",
-            "multiplier": 1
+            "target": "highest_dmg",
+            "multiplier": 1.5
           },
           {
             "action": "shield",
@@ -38205,72 +38236,9 @@
             ]
           },
           {
-            "action": "armor_increase",
+            "action": "heal_pct",
             "target": "self",
-            "multiplier": 0.15,
-            "duration": [
-              1,
-              2
-            ]
-          }
-        ]
-      },
-      {
-        "uuid": "96810f2c151a1a442883d9c73325967c",
-        "name": "Cunning Dodge Impact",
-        "type": "regular",
-        "delay": 0,
-        "cooldown": 1,
-        "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/images/move/regular/96810f2c151a1a442883d9c73325967c.png",
-        "effects": [
-          {
-            "action": "remove_dot",
-            "target": "self"
-          },
-          {
-            "action": "bypass_alert",
-            "target": "all_opponents"
-          },
-          {
-            "action": "bypass_dodge",
-            "target": "all_opponents"
-          },
-          {
-            "action": "attack",
-            "target": "all_opponents",
-            "multiplier": 1.5
-          },
-          {
-            "action": "damage_decrease",
-            "target": "all_opponents",
-            "multiplier": 0.5,
-            "duration": [
-              1,
-              2
-            ]
-          },
-          {
-            "action": "crit_decrease",
-            "target": "all_opponents",
-            "multiplier": 1,
-            "duration": [
-              1,
-              2
-            ]
-          },
-          {
-            "action": "remove_damage_increase",
-            "target": "all_opponents"
-          },
-          {
-            "action": "dodge",
-            "target": "self",
-            "multiplier": 0.67,
-            "duration": [
-              0,
-              2
-            ]
+            "multiplier": 0.1
           }
         ]
       },
@@ -38482,10 +38450,10 @@
       50,
       0,
       100,
-      50,
+      75,
       100,
       0,
-      0,
+      100,
       0,
       67,
       50,
@@ -39077,13 +39045,13 @@
         ]
       },
       {
-        "uuid": "9d873856683b4be44a68d7029a910503",
-        "name": "Precise Impact",
+        "uuid": "f6750bbe3baf4344fb4989a22f5cea29",
+        "name": "Precise Pounce",
         "type": "regular",
         "delay": 0,
         "cooldown": 1,
         "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/attack_special_1.png",
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/attack_special_2.png",
         "effects": [
           {
             "action": "bypass_dodge",
@@ -39092,7 +39060,16 @@
           {
             "action": "attack",
             "target": "lowest_hp",
-            "multiplier": 1.5
+            "multiplier": 2
+          },
+          {
+            "action": "damage_decrease",
+            "target": "lowest_hp",
+            "multiplier": 0.5,
+            "duration": [
+              1,
+              2
+            ]
           }
         ]
       },
@@ -39219,9 +39196,9 @@
       0,
       100,
       0,
+      25,
       0,
-      0,
-      75,
+      100,
       0,
       0,
       0,
@@ -39457,6 +39434,7 @@
     "size": "large",
     "hybrid_type": "hybrid",
     "specialty": [
+      "has_special_active_ability",
       "has_swap_in_ability",
       "has_counter_ability",
       "priority_non_damage",
@@ -39926,7 +39904,8 @@
       "monomimus"
     ],
     "hybrids": [
-      "fukuitops"
+      "fukuitops",
+      "koolamimus"
     ],
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/deinomimus.png",
     "moves": [
@@ -71828,13 +71807,19 @@
       "has_counter_ability",
       "priority_non_damage",
       "target_team",
+      "target_all_opponents",
+      "group_attack",
       "bypass_dodge",
+      "bypass_alert",
+      "group_bypass_alert",
       "shield",
       "group_shield",
       "damage_increase",
       "taunt",
       "damage_decrease",
-      "vulner"
+      "crit_decrease",
+      "vulner",
+      "group_vulner"
     ],
     "dna_source": [
       "none"
@@ -71857,8 +71842,8 @@
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/koolabourgiana.png",
     "moves": [
       {
-        "uuid": "feded661743a23040a7c5072c566de68",
-        "name": "Resilient Strike",
+        "uuid": "74a6b75d854c83b4f82ca907a037cb25",
+        "name": "Group Resilient Strike",
         "type": "regular",
         "delay": 0,
         "cooldown": 0,
@@ -71871,24 +71856,28 @@
           },
           {
             "action": "remove_dodge",
-            "target": "fastest"
+            "target": "all_opponents"
           },
           {
             "action": "remove_cloak",
-            "target": "fastest"
+            "target": "all_opponents"
           },
           {
             "action": "remove_speed_increase",
-            "target": "fastest"
+            "target": "all_opponents"
+          },
+          {
+            "action": "bypass_alert",
+            "target": "all_opponents"
           },
           {
             "action": "attack",
-            "target": "fastest",
+            "target": "all_opponents",
             "multiplier": 1
           },
           {
             "action": "vulner",
-            "target": "fastest",
+            "target": "all_opponents",
             "multiplier": 0.5,
             "duration": [
               2,
@@ -71898,34 +71887,48 @@
         ]
       },
       {
-        "uuid": "da586519280626a41b16290298e16227",
-        "name": "Group Taunting Shields Strike",
+        "uuid": "8aeb105eed4571d449b41f4b39763c7c",
+        "name": "Cunning Rampage",
         "type": "regular",
-        "delay": 0,
+        "delay": 1,
         "cooldown": 1,
         "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/shield_taunt.png",
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/cunning_rampage.png",
         "effects": [
           {
-            "action": "shield",
-            "target": "team",
+            "action": "remove_dot",
+            "target": "self"
+          },
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
             "multiplier": 0.5,
             "duration": [
-              2,
+              1,
               2
             ]
           },
           {
-            "action": "taunt",
-            "target": "self",
+            "action": "crit_decrease",
+            "target": "highest_dmg",
+            "multiplier": 1,
             "duration": [
-              1
+              1,
+              2
             ]
           },
           {
+            "action": "remove_crit_increase",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "remove_damage_increase",
+            "target": "highest_dmg"
+          },
+          {
             "action": "attack",
-            "target": "lowest_hp",
-            "multiplier": 1
+            "target": "highest_dmg",
+            "multiplier": 2
           }
         ]
       },
@@ -71968,21 +71971,28 @@
         ]
       },
       {
-        "uuid": "9b21e9454dcb8c54c99b4d05e8661018",
-        "name": "Instant Invincibility",
+        "uuid": "4775d944f4fbaa144822469d5c3b39e4",
+        "name": "Instant Group Invincibility Taunt",
         "type": "regular",
-        "delay": 1,
+        "delay": 0,
         "cooldown": 2,
         "priority": 1,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/invincibility.png",
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/instant_invincibility_taunt.png",
         "effects": [
           {
             "action": "shield",
-            "target": "self",
+            "target": "team",
             "multiplier": 1,
             "duration": [
-              1,
-              4
+              0,
+              2
+            ]
+          },
+          {
+            "action": "taunt",
+            "target": "self",
+            "duration": [
+              1
             ]
           }
         ]
@@ -72049,6 +72059,452 @@
       0,
       0,
       0
+    ]
+  },
+  {
+    "uuid": "koolamimus",
+    "name": "Koolamimus",
+    "rarity": "apex",
+    "class": "cunning",
+    "size": "small",
+    "hybrid_type": "mega_hybrid",
+    "specialty": [
+      "has_special_active_ability",
+      "has_on_escape_ability",
+      "has_counter_ability",
+      "priority_damage",
+      "rend",
+      "run",
+      "bypass_armor",
+      "dodge",
+      "damage_increase",
+      "crit_increase",
+      "speed_increase",
+      "hot_contextual",
+      "cheat_death",
+      "damage_decrease",
+      "crit_decrease",
+      "heal_decrease",
+      "resistance_decrease_all",
+      "nullify",
+      "cleanse"
+    ],
+    "dna_source": [
+      "none"
+    ],
+    "health": 4500,
+    "damage": 1600,
+    "speed": 126,
+    "armor": 10,
+    "crit": 5,
+    "critm": 150,
+    "version": "v3.24",
+    "description": "Koolamimus' coloring draws from its ancestors' ever-shifting patterns, adjusting themselves to the handful of Koolamimus in a given area for pack identification. Koolamimus packs are few in number and members, but they defend their territory fiercely.",
+    "ingredients": [
+      "koolatrax",
+      "deinomimus"
+    ],
+    "hybrids": [],
+    "image": "https://cdn.paleo.gg/games/jwa/images/creature/koolamimus.png",
+    "moves": [
+      {
+        "uuid": "23c9e627989a92049ae61d855e07f76e",
+        "name": "Blighted Cunning Strike",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/23c9e627989a92049ae61d855e07f76e.png",
+        "effects": [
+          {
+            "action": "remove_dot",
+            "target": "self"
+          },
+          {
+            "action": "heal_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              1,
+              2
+            ]
+          },
+          {
+            "action": "crit_decrease",
+            "target": "highest_dmg",
+            "multiplier": 1,
+            "duration": [
+              1,
+              2
+            ]
+          },
+          {
+            "action": "remove_crit_increase",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "remove_damage_increase",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1
+          }
+        ]
+      },
+      {
+        "uuid": "519a59c1ce010634eb359b889695b317",
+        "name": "Cheater's Instinct",
+        "type": "regular",
+        "delay": 1,
+        "cooldown": 3,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/519a59c1ce010634eb359b889695b317.png",
+        "effects": [
+          {
+            "action": "remove_all_neg",
+            "target": "self"
+          },
+          {
+            "action": "dodge",
+            "target": "self",
+            "multiplier": 0.67,
+            "duration": [
+              2,
+              2
+            ]
+          },
+          {
+            "action": "cheat_death",
+            "target": "self",
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "remove_all_neg",
+            "target": "highest_hp"
+          },
+          {
+            "action": "run",
+            "target": "highest_hp"
+          }
+        ]
+      },
+      {
+        "uuid": "6fb6d925ca334ca2b83b58681a8a2766",
+        "name": "Enervating Ambush",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 1,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/6fb6d925ca334ca2b83b58681a8a2766.png",
+        "effects": [
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.75,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "heal_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "bypass_armor",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "rend",
+            "target": "highest_dmg",
+            "multiplier": 0.6
+          },
+          {
+            "action": "swap_prevent",
+            "target": "self",
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "49c44eb9a15e4882a3ce7e71c581c504",
+        "name": "Destabilizing Devour",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/49c44eb9a15e4882a3ce7e71c581c504.png",
+        "effects": [
+          {
+            "action": "dodge",
+            "target": "self",
+            "multiplier": 0.667,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "speed_increase",
+            "target": "self",
+            "multiplier": 0.5,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "resistance_decrease_all",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "remove_all_pos",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "crit_increase",
+            "target": "self",
+            "multiplier": 1,
+            "duration": [
+              0
+            ]
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1.5
+          },
+          {
+            "action": "hot_contextual",
+            "target": "self",
+            "multiplier": 0.6,
+            "duration": [
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "4d4b8b4fca95b0049a7f50025fba82d6",
+        "name": "Excited Counter",
+        "type": "counter",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/4d4b8b4fca95b0049a7f50025fba82d6.png",
+        "effects": [
+          {
+            "action": "damage_increase",
+            "target": "self",
+            "multiplier": 0.25,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "speed_increase",
+            "target": "self",
+            "multiplier": 0.25,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "6a6d8d4e40b430047a16d7d467633e55",
+        "name": "On Escape Critical Impact",
+        "type": "on_escape",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/6a6d8d4e40b430047a16d7d467633e55.png",
+        "effects": [
+          {
+            "action": "crit_increase",
+            "target": "self",
+            "multiplier": 1,
+            "duration": [
+              0
+            ]
+          },
+          {
+            "action": "attack",
+            "target": "escapee",
+            "multiplier": 1.5
+          }
+        ]
+      },
+      {
+        "uuid": "ra__ac677165fddeca946ae4e477b369556f",
+        "name": "Enhancement",
+        "type": "reactive",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/prestige_passif_damage_buff.png",
+        "effects": [
+          {
+            "action": "damage_increase",
+            "target": "self",
+            "multiplier": 0.25,
+            "duration": [
+              2,
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "resistance": [
+      50,
+      100,
+      100,
+      0,
+      100,
+      100,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "enhancements": [
+      {
+        "cost": 100,
+        "req": [
+          [
+            "catalyst_minor",
+            360
+          ],
+          [
+            "coins",
+            150000
+          ]
+        ],
+        "rwd": {
+          "type": "speed",
+          "value": 2
+        }
+      },
+      {
+        "cost": 150,
+        "req": [
+          [
+            "catalyst_minor",
+            1300
+          ],
+          [
+            "catalyst",
+            430
+          ],
+          [
+            "coins",
+            200000
+          ]
+        ],
+        "rwd": {
+          "type": "health",
+          "value": 110
+        }
+      },
+      {
+        "cost": 200,
+        "req": [
+          [
+            "catalyst_minor",
+            1080
+          ],
+          [
+            "catalyst",
+            1620
+          ],
+          [
+            "coins",
+            250000
+          ]
+        ],
+        "rwd": {
+          "type": "boost_max",
+          "value": 2
+        }
+      },
+      {
+        "cost": 250,
+        "req": [
+          [
+            "catalyst",
+            1940
+          ],
+          [
+            "catalyst_major",
+            650
+          ],
+          [
+            "coins",
+            300000
+          ]
+        ],
+        "rwd": {
+          "type": "damage",
+          "value": 110
+        }
+      },
+      {
+        "cost": 300,
+        "req": [
+          [
+            "coins",
+            400000
+          ],
+          [
+            "catalyst_major",
+            1540
+          ],
+          [
+            "catalyst",
+            1020
+          ]
+        ],
+        "rwd": {
+          "type": "moves_reactive",
+          "value": "ra__ac677165fddeca946ae4e477b369556f"
+        }
+      }
     ]
   },
   {
@@ -72406,7 +72862,9 @@
       "koolatrodon",
       "shantunrax"
     ],
-    "hybrids": [],
+    "hybrids": [
+      "koolamimus"
+    ],
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/koolatrax.png",
     "moves": [
       {
@@ -86239,6 +86697,7 @@
     "size": "medium",
     "hybrid_type": "non_hybrid",
     "specialty": [
+      "has_special_active_ability",
       "has_counter_ability",
       "priority_damage",
       "bypass_armor",
@@ -90902,7 +91361,10 @@
       "has_special_passive_ability",
       "has_on_escape_ability",
       "has_counter_ability",
+      "has_alert_ability",
       "priority_damage",
+      "priority_non_damage",
+      "target_team",
       "target_all_opponents",
       "group_attack",
       "rend",
@@ -90910,22 +91372,25 @@
       "bypass_alert",
       "group_bypass_alert",
       "dodge",
+      "damage_increase",
+      "group_damage_increase",
       "crit_increase",
+      "group_crit_increase",
       "speed_increase",
+      "group_speed_increase",
       "damage_decrease",
+      "group_damage_decrease",
+      "crit_decrease",
       "heal_decrease",
       "swap_prevent",
       "dot",
-      "resistance_decrease_all",
-      "group_resistance_decrease_all",
-      "nullify",
       "heal"
     ],
     "dna_source": [
       "none"
     ],
-    "health": 4350,
-    "damage": 1600,
+    "health": 4500,
+    "damage": 1450,
     "speed": 131,
     "armor": 0,
     "crit": 25,
@@ -90940,58 +91405,88 @@
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/ovinnonyx.png",
     "moves": [
       {
-        "uuid": "03cdb101956e3104285fd705f6e13492",
-        "name": "Instant Fierce Strike",
+        "uuid": "9d6ceea40650c484b89c7fb838bdcb9d",
+        "name": "Cunning Fierce Strike",
         "type": "regular",
         "delay": 0,
         "cooldown": 0,
-        "priority": 1,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/fierce_strike_bypass_shield_scrub_cleanse.png",
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/damage_break_shield_damage_debuff.png",
         "effects": [
           {
-            "action": "remove_vulner",
+            "action": "remove_dot",
             "target": "self"
           },
           {
             "action": "remove_shield",
-            "target": "lowest_hp"
+            "target": "highest_dmg"
           },
           {
             "action": "remove_taunt",
-            "target": "lowest_hp"
+            "target": "highest_dmg"
           },
           {
             "action": "bypass_armor",
-            "target": "lowest_hp"
+            "target": "highest_dmg"
           },
           {
             "action": "attack",
-            "target": "lowest_hp",
+            "target": "highest_dmg",
             "multiplier": 1
+          },
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              1,
+              2
+            ]
+          },
+          {
+            "action": "crit_decrease",
+            "target": "highest_dmg",
+            "multiplier": 1,
+            "duration": [
+              1,
+              2
+            ]
+          },
+          {
+            "action": "remove_crit_increase",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "remove_damage_increase",
+            "target": "highest_dmg"
           }
         ]
       },
       {
-        "uuid": "2d221d2815f8970489ad238dfb1257c5",
-        "name": "Nullifying Group Afflicting Impact",
+        "uuid": "ot__d2b97257cfdd9384482f15d0d26b8faf_55c150ccaf21bfa4faca30bba54b5b53__50",
+        "name": "Alert Critical Group Defense",
         "type": "regular",
         "delay": 0,
         "cooldown": 2,
-        "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/images/move/regular/2d221d2815f8970489ad238dfb1257c5.png",
+        "priority": 1,
         "effects": [
           {
-            "action": "resistance_decrease_all",
-            "target": "all_opponents",
-            "multiplier": 0.5,
+            "action": "crit_increase",
+            "target": "team",
+            "multiplier": 1,
             "duration": [
               2,
               4
             ]
           },
           {
-            "action": "remove_all_pos",
-            "target": "all_opponents"
+            "action": "speed_increase",
+            "target": "team",
+            "multiplier": 0.2,
+            "duration": [
+              2,
+              4
+            ]
           },
           {
             "action": "bypass_alert",
@@ -91000,9 +91495,70 @@
           {
             "action": "attack",
             "target": "all_opponents",
-            "multiplier": 1.5
+            "multiplier": 1
+          },
+          {
+            "action": "remove_damage_increase",
+            "target": "all_opponents"
+          },
+          {
+            "action": "damage_decrease",
+            "target": "all_opponents",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
           }
-        ]
+        ],
+        "if_alert": {
+          "threshold": 50,
+          "priority": 1,
+          "delay": 0,
+          "cooldown": 2,
+          "effects": [
+            {
+              "action": "crit_increase",
+              "target": "team",
+              "multiplier": 1,
+              "duration": [
+                2,
+                4
+              ]
+            },
+            {
+              "action": "speed_increase",
+              "target": "team",
+              "multiplier": 0.2,
+              "duration": [
+                2,
+                4
+              ]
+            },
+            {
+              "action": "damage_increase",
+              "target": "team",
+              "multiplier": 0.15,
+              "duration": [
+                2,
+                2
+              ]
+            },
+            {
+              "action": "remove_all_pos",
+              "target": "all_opponents"
+            },
+            {
+              "action": "damage_decrease",
+              "target": "all_opponents",
+              "multiplier": 0.5,
+              "duration": [
+                2,
+                4
+              ]
+            }
+          ]
+        }
       },
       {
         "uuid": "c7b42f960a57410ca96aac3c8b6c6f5b",
@@ -91010,7 +91566,7 @@
         "type": "regular",
         "delay": 0,
         "cooldown": 2,
-        "priority": 0,
+        "priority": 1,
         "icon": "https://cdn.paleo.gg/games/images/move/regular/c7b42f960a57410ca96aac3c8b6c6f5b.png",
         "effects": [
           {
@@ -91059,8 +91615,8 @@
         "name": "Rapid Definite Rending Takedown",
         "type": "regular",
         "delay": 0,
-        "cooldown": 2,
-        "priority": 0,
+        "cooldown": 3,
+        "priority": 1,
         "icon": "https://cdn.paleo.gg/games/images/move/regular/9f65b9e6ebe77a5479ce4750dd2765f3.png",
         "effects": [
           {
@@ -91086,7 +91642,15 @@
           {
             "action": "rend",
             "target": "lowest_hp",
-            "multiplier": 0.75
+            "multiplier": 0.6
+          },
+          {
+            "action": "dot",
+            "target": "highest_hp",
+            "multiplier": 0.4,
+            "duration": [
+              2
+            ]
           }
         ]
       },
@@ -91179,15 +91743,15 @@
     "resistance": [
       100,
       100,
-      0,
+      50,
       50,
       100,
       50,
       0,
       0,
+      25,
       0,
-      0,
-      0,
+      25,
       0,
       0
     ],
@@ -96101,7 +96665,7 @@
       },
       {
         "uuid": "ot__0ccf3d7303d70064bb7a7c2a7adf225f_7bbeee697de77b94eb94a4b6a45a0ea2__50",
-        "name": "Alert Swap In Precise Rampage",
+        "name": "Alert Swap In Precise Impact",
         "type": "swap_in",
         "delay": 0,
         "cooldown": 0,
@@ -104832,15 +105396,15 @@
           },
           {
             "action": "remove_crit_increase",
-            "target": "highest_dmg"
+            "target": "attacker"
           },
           {
             "action": "remove_damage_increase",
-            "target": "highest_dmg"
+            "target": "attacker"
           },
           {
             "action": "damage_decrease",
-            "target": "highest_dmg",
+            "target": "attacker",
             "multiplier": 0.5,
             "duration": [
               1,
@@ -104849,7 +105413,7 @@
           },
           {
             "action": "crit_decrease",
-            "target": "highest_dmg",
+            "target": "attacker",
             "multiplier": 1,
             "duration": [
               1,
@@ -104858,12 +105422,12 @@
           },
           {
             "action": "attack",
-            "target": "highest_dmg",
+            "target": "attacker",
             "multiplier": 0.5
           },
           {
             "action": "attack",
-            "target": "highest_dmg",
+            "target": "attacker",
             "multiplier": 0.5
           }
         ]
@@ -125780,27 +126344,28 @@
       "target_all_opponents",
       "group_attack",
       "bypass_armor",
-      "group_bypass_armor",
       "bypass_alert",
       "group_bypass_alert",
       "shield",
       "group_shield",
       "taunt",
       "hot_contextual",
+      "heal_decrease",
       "vulner",
       "group_vulner",
       "swap_prevent",
       "dot",
+      "group_dot",
       "daze"
     ],
     "dna_source": [
       "none"
     ],
-    "health": 4850,
-    "damage": 1700,
+    "health": 5150,
+    "damage": 1750,
     "speed": 117,
-    "armor": 20,
-    "crit": 5,
+    "armor": 30,
+    "crit": 10,
     "critm": 125,
     "version": "v3.22",
     "description": "Bright green and mean, the Stomatosuchus roars into action! Careful around its head, as it has a powerful upwards bite attack!",
@@ -125809,24 +126374,28 @@
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/stomatosuchus_mattel.png",
     "moves": [
       {
-        "uuid": "a254ac8c6081e6549937adc575c60495",
-        "name": "Group Fierce Strike",
+        "uuid": "8aa2e18bf98a04e43a82d3a25b2b3408",
+        "name": "Group Resilient Wounding Strike",
         "type": "regular",
         "delay": 0,
         "cooldown": 0,
         "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/fierce_strike_bypass_shield_scrub_cleanse.png",
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/8aa2e18bf98a04e43a82d3a25b2b3408.png",
         "effects": [
           {
-            "action": "remove_vulner",
+            "action": "remove_damage_decrease",
             "target": "self"
           },
           {
-            "action": "remove_shield",
+            "action": "remove_dodge",
             "target": "all_opponents"
           },
           {
-            "action": "remove_taunt",
+            "action": "remove_cloak",
+            "target": "all_opponents"
+          },
+          {
+            "action": "remove_speed_increase",
             "target": "all_opponents"
           },
           {
@@ -125834,13 +126403,26 @@
             "target": "all_opponents"
           },
           {
-            "action": "bypass_armor",
-            "target": "all_opponents"
-          },
-          {
             "action": "attack",
             "target": "all_opponents",
             "multiplier": 1
+          },
+          {
+            "action": "dot",
+            "target": "all_opponents",
+            "multiplier": 0.33,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "vulner",
+            "target": "all_opponents",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              1
+            ]
           }
         ]
       },
@@ -125986,29 +126568,28 @@
         ]
       },
       {
-        "uuid": "7bc39bebe728ea341b43259383589620",
-        "name": "Lesser Wounding Counter",
+        "uuid": "7e8828209aac674438b71e1cc1af6de5",
+        "name": "Blighted Wounding Counter",
         "type": "counter",
         "delay": 0,
         "cooldown": 0,
         "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/counter_wound_vulnerable.png",
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/7e8828209aac674438b71e1cc1af6de5.png",
         "effects": [
+          {
+            "action": "heal_decrease",
+            "target": "attacker",
+            "multiplier": 0.25,
+            "duration": [
+              2
+            ]
+          },
           {
             "action": "dot",
             "target": "attacker",
             "multiplier": 0.2,
             "duration": [
-              1
-            ]
-          },
-          {
-            "action": "vulner",
-            "target": "attacker",
-            "multiplier": 0.5,
-            "duration": [
-              2,
-              4
+              2
             ]
           }
         ]
@@ -126042,7 +126623,7 @@
             "action": "swap_prevent",
             "target": "escapee",
             "duration": [
-              1
+              2
             ]
           }
         ]
@@ -126059,7 +126640,7 @@
           {
             "action": "damage_increase",
             "target": "self",
-            "multiplier": 0.15,
+            "multiplier": 0.25,
             "duration": [
               2,
               2
@@ -126071,7 +126652,7 @@
     "resistance": [
       0,
       50,
-      50,
+      75,
       50,
       75,
       67,
@@ -127125,7 +127706,7 @@
           {
             "action": "attack",
             "target": "highest_hp",
-            "multiplier": 1.25
+            "multiplier": 1.5
           },
           {
             "action": "dot",
@@ -134920,8 +135501,10 @@
     "specialty": [
       "has_special_active_ability",
       "has_special_passive_ability",
+      "has_swap_in_ability",
       "has_on_escape_ability",
       "has_counter_ability",
+      "priority_damage",
       "target_team",
       "target_all_opponents",
       "group_attack",
@@ -134931,13 +135514,15 @@
       "bypass_armor",
       "bypass_dodge",
       "shield",
+      "group_shield",
       "damage_increase",
       "group_damage_increase",
       "crit_increase",
       "group_crit_increase",
+      "armor_increase",
       "heal_increase",
-      "damage_decrease",
-      "crit_decrease",
+      "group_heal_increase",
+      "armor_decrease",
       "vulner",
       "group_vulner",
       "resistance_decrease_all",
@@ -135007,68 +135592,51 @@
         ]
       },
       {
-        "uuid": "b5a1fcdd52b34234aab97bc8de20af71",
-        "name": "Determined Impact",
+        "uuid": "29c3a20924eb6dc41ae47191777d4173",
+        "name": "Group Ferocious Resilient Impact",
         "type": "regular",
         "delay": 0,
         "cooldown": 1,
         "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/images/move/regular/b5a1fcdd52b34234aab97bc8de20af71.png",
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/29c3a20924eb6dc41ae47191777d4173.png",
         "effects": [
           {
             "action": "remove_damage_decrease",
             "target": "self"
           },
           {
-            "action": "remove_dot",
-            "target": "self"
+            "action": "damage_increase",
+            "target": "team",
+            "multiplier": 0.25,
+            "duration": [
+              1,
+              2
+            ]
+          },
+          {
+            "action": "remove_dodge",
+            "target": "all_opponents"
+          },
+          {
+            "action": "remove_cloak",
+            "target": "all_opponents"
           },
           {
             "action": "remove_speed_increase",
-            "target": "fastest"
-          },
-          {
-            "action": "remove_crit_increase",
-            "target": "fastest"
-          },
-          {
-            "action": "remove_damage_increase",
-            "target": "fastest"
-          },
-          {
-            "action": "bypass_dodge",
-            "target": "fastest"
+            "target": "all_opponents"
           },
           {
             "action": "attack",
-            "target": "fastest",
+            "target": "all_opponents",
             "multiplier": 1.5
           },
           {
             "action": "vulner",
-            "target": "fastest",
+            "target": "all_opponents",
             "multiplier": 0.5,
             "duration": [
               2,
               1
-            ]
-          },
-          {
-            "action": "damage_decrease",
-            "target": "fastest",
-            "multiplier": 0.5,
-            "duration": [
-              1,
-              2
-            ]
-          },
-          {
-            "action": "crit_decrease",
-            "target": "fastest",
-            "multiplier": 1,
-            "duration": [
-              1,
-              2
             ]
           }
         ]
@@ -135079,7 +135647,7 @@
         "type": "regular",
         "delay": 1,
         "cooldown": 2,
-        "priority": 0,
+        "priority": 1,
         "icon": "https://cdn.paleo.gg/games/images/move/regular/b98e47ccc2ed17640b67688eace7c081.png",
         "effects": [
           {
@@ -135103,12 +135671,12 @@
             ]
           },
           {
-            "action": "remove_all_neg",
-            "target": "self"
+            "action": "remove_damage_decrease",
+            "target": "team"
           },
           {
             "action": "heal_increase",
-            "target": "self",
+            "target": "team",
             "multiplier": 0.25,
             "duration": [
               2,
@@ -135118,11 +135686,15 @@
           {
             "action": "heal",
             "target": "team",
-            "multiplier": 1
+            "multiplier": 2
+          },
+          {
+            "action": "remove_all_neg",
+            "target": "team"
           },
           {
             "action": "shield",
-            "target": "self",
+            "target": "team",
             "multiplier": 0.5,
             "duration": [
               2,
@@ -135132,12 +135704,12 @@
         ]
       },
       {
-        "uuid": "9b377daee5cd06c429e79649e3cf82f4",
-        "name": "Resilient Group Rampage",
+        "uuid": "2e6c63070c6846b4ebeee6b426360905",
+        "name": "Instant Resilient Rampage",
         "type": "regular",
         "delay": 1,
-        "cooldown": 2,
-        "priority": 0,
+        "cooldown": 1,
+        "priority": 1,
         "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/rampage_definite_vulnerable.png",
         "effects": [
           {
@@ -135146,28 +135718,28 @@
           },
           {
             "action": "remove_dodge",
-            "target": "all_opponents"
+            "target": "fastest"
           },
           {
             "action": "remove_cloak",
-            "target": "all_opponents"
+            "target": "fastest"
           },
           {
             "action": "remove_speed_increase",
-            "target": "all_opponents"
+            "target": "fastest"
           },
           {
             "action": "attack",
-            "target": "all_opponents",
+            "target": "fastest",
             "multiplier": 2
           },
           {
             "action": "vulner",
-            "target": "all_opponents",
+            "target": "fastest",
             "multiplier": 0.5,
             "duration": [
               2,
-              1
+              2
             ]
           }
         ]
@@ -135210,6 +135782,55 @@
         ]
       },
       {
+        "uuid": "5307ae663ad86a1469c49385d4cbf547",
+        "name": "Swap In Resilent Dominance",
+        "type": "swap_in",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/5307ae663ad86a1469c49385d4cbf547.png",
+        "effects": [
+          {
+            "action": "shield",
+            "target": "self",
+            "multiplier": 0.75,
+            "duration": [
+              2,
+              2
+            ]
+          },
+          {
+            "action": "armor_increase",
+            "target": "self",
+            "multiplier": 0.2,
+            "duration": [
+              2,
+              2
+            ]
+          },
+          {
+            "action": "armor_decrease",
+            "target": "highest_hp",
+            "multiplier": 0.2,
+            "duration": [
+              2,
+              2
+            ]
+          },
+          {
+            "action": "remove_shield",
+            "target": "highest_hp"
+          },
+          {
+            "action": "swap_prevent",
+            "target": "self",
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
         "uuid": "e24b0048826b2d64ba5b13f4a1b12546",
         "name": "On Escape Restoring Aggression",
         "type": "on_escape",
@@ -135219,13 +135840,17 @@
         "icon": "https://cdn.paleo.gg/games/images/move/regular/e24b0048826b2d64ba5b13f4a1b12546.png",
         "effects": [
           {
-            "action": "remove_all_neg",
+            "action": "remove_damage_decrease",
             "target": "team"
           },
           {
             "action": "heal",
             "target": "team",
             "multiplier": 1.5
+          },
+          {
+            "action": "remove_all_neg",
+            "target": "team"
           },
           {
             "action": "crit_increase",
@@ -135291,17 +135916,17 @@
     "resistance": [
       0,
       0,
-      65,
-      25,
+      50,
+      0,
       67,
       100,
-      80,
       75,
-      75,
+      100,
+      100,
       0,
-      25,
-      25,
-      0
+      0,
+      50,
+      50
     ],
     "enhancements": [
       {

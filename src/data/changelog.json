@@ -1,5 +1,82 @@
 [
   {
+    "date": "2026-11-18",
+    "version": "2026-11-17",
+    "changes": [
+      {
+        "type": "new",
+        "uuid": "koolamimus",
+        "name": "Koolamimus",
+        "rarity": "apex"
+      },
+      {
+        "type": "updated",
+        "uuid": "cryolophosaurus_mattel",
+        "name": "Cryolophosaurus Mattel",
+        "stats": {
+          "health": [
+            4875,
+            5000
+          ],
+          "damage": [
+            1455,
+            1675
+          ],
+          "speed": [
+            117,
+            122
+          ],
+          "armor": [
+            10,
+            15
+          ],
+          "crit": [
+            5,
+            20
+          ]
+        }
+      },
+      {
+        "type": "updated",
+        "uuid": "ovinnonyx",
+        "name": "Ovinnonyx",
+        "stats": {
+          "health": [
+            4350,
+            4500
+          ],
+          "damage": [
+            1600,
+            1450
+          ]
+        }
+      },
+      {
+        "type": "updated",
+        "uuid": "stomatosuchus_mattel",
+        "name": "Stomatosuchus Mattel",
+        "stats": {
+          "health": [
+            4850,
+            5150
+          ],
+          "damage": [
+            1700,
+            1750
+          ],
+          "armor": [
+            20,
+            30
+          ],
+          "crit": [
+            5,
+            10
+          ]
+        }
+      }
+    ]
+  },
+  {
     "date": "2026-11-13",
     "version": "2026-11-12",
     "changes": [
