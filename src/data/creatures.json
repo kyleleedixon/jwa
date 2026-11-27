@@ -39817,7 +39817,8 @@
     "description": "Deinocheirus is an omnivore, using its massive claws to dig and fish.",
     "ingredients": [],
     "hybrids": [
-      "diloracheirus"
+      "diloracheirus",
+      "nothrocheirus"
     ],
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/deinocheirus.png",
     "moves": [
@@ -46115,6 +46116,404 @@
       0,
       0
     ]
+  },
+  {
+    "uuid": "dolores_toy",
+    "name": "Dolores Toy",
+    "rarity": "omega",
+    "class": "cunning_resilient",
+    "size": "small",
+    "hybrid_type": "non_hybrid",
+    "specialty": [
+      "has_special_active_ability",
+      "has_special_passive_ability",
+      "has_swap_in_ability",
+      "has_on_escape_ability",
+      "has_counter_ability",
+      "priority_damage",
+      "priority_non_damage",
+      "heal",
+      "shield",
+      "dodge",
+      "speed_increase",
+      "armor_increase",
+      "heal_increase",
+      "cheat_death",
+      "damage_decrease",
+      "crit_decrease",
+      "speed_decrease",
+      "nullify",
+      "cleanse"
+    ],
+    "dna_source": [
+      "none"
+    ],
+    "health": 1100,
+    "damage": 375,
+    "speed": 115,
+    "armor": 0,
+    "crit": 5,
+    "critm": 120,
+    "version": "v3.24",
+    "description": "This lonesome Aquilops bears a striking resemblance to the lovable backpack passenger, Dolores! Energetic and fun loving, she is a great companion for aspiring dinosaur trainers!",
+    "ingredients": [],
+    "hybrids": [],
+    "image": "https://cdn.paleo.gg/games/jwa/images/creature/dolores_toy.png",
+    "moves": [
+      {
+        "uuid": "0ce482ce595261547af87dc299bec3ac",
+        "name": "Blessed Shield Strike",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/0ce482ce595261547af87dc299bec3ac.png",
+        "effects": [
+          {
+            "action": "remove_cloak",
+            "target": "fastest"
+          },
+          {
+            "action": "remove_dodge",
+            "target": "fastest"
+          },
+          {
+            "action": "attack",
+            "target": "fastest",
+            "multiplier": 1
+          },
+          {
+            "action": "shield",
+            "target": "self",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              2
+            ]
+          },
+          {
+            "action": "heal_increase",
+            "target": "self",
+            "multiplier": 0.33,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "4070bba768862684eb526ea13c9e9e87",
+        "name": "Instant Dodge Impact",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 1,
+        "priority": 1,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/act_impact_nullify_dodge.png",
+        "effects": [
+          {
+            "action": "remove_dot",
+            "target": "self"
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1.5
+          },
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              1,
+              2
+            ]
+          },
+          {
+            "action": "crit_decrease",
+            "target": "highest_dmg",
+            "multiplier": 1,
+            "duration": [
+              1,
+              2
+            ]
+          },
+          {
+            "action": "remove_crit_increase",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "remove_damage_increase",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "dodge",
+            "target": "self",
+            "multiplier": 0.67,
+            "duration": [
+              0,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "4136ef97eb794323b1b4be6510ba2849",
+        "name": "Wee Bulwark",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 1,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/4136ef97eb794323b1b4be6510ba2849.png",
+        "effects": [
+          {
+            "action": "armor_increase",
+            "target": "self",
+            "multiplier": 0.25,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "shield",
+            "target": "self",
+            "multiplier": 0.75,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "remove_speed_decrease",
+            "target": "self"
+          },
+          {
+            "action": "remove_damage_decrease",
+            "target": "self"
+          },
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "speed_decrease",
+            "target": "fastest",
+            "multiplier": 0.5,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "7b7e0db9646df7b48b8907f2fd142cc0",
+        "name": "Playful Pounce",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/damage_cleanse_speed-buff.png",
+        "effects": [
+          {
+            "action": "speed_increase",
+            "target": "self",
+            "multiplier": 0.2,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "dodge",
+            "target": "self",
+            "multiplier": 0.667,
+            "duration": [
+              1,
+              1
+            ]
+          },
+          {
+            "action": "remove_all_neg",
+            "target": "self"
+          },
+          {
+            "action": "attack",
+            "target": "lowest_hp",
+            "multiplier": 2
+          },
+          {
+            "action": "damage_decrease",
+            "target": "lowest_hp",
+            "multiplier": 0.5,
+            "duration": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "85df8c80bbfe4886b74d15483ea35b77",
+        "name": "Hide In Backpack",
+        "type": "counter",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/85df8c80bbfe4886b74d15483ea35b77.png",
+        "effects": [
+          {
+            "action": "dodge",
+            "target": "self",
+            "multiplier": 0.667,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "armor_increase",
+            "target": "self",
+            "multiplier": 0.1,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "heal",
+            "target": "self",
+            "multiplier": 0.5
+          }
+        ]
+      },
+      {
+        "uuid": "6557c8056acab9c48a6cbc61044f8013",
+        "name": "Courageous Swap In",
+        "type": "swap_in",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/6557c8056acab9c48a6cbc61044f8013.png",
+        "effects": [
+          {
+            "action": "armor_increase",
+            "target": "self",
+            "multiplier": 0.25,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "shield",
+            "target": "self",
+            "multiplier": 0.25,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "remove_all_pos",
+            "target": "highest_dmg"
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1
+          },
+          {
+            "action": "swap_prevent",
+            "target": "self",
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "48f01a38746b87a419d83d0518075d3c",
+        "name": "Cheater's Blessing On Escape",
+        "type": "on_escape",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/48f01a38746b87a419d83d0518075d3c.png",
+        "effects": [
+          {
+            "action": "cheat_death",
+            "target": "self",
+            "duration": [
+              1,
+              4
+            ]
+          },
+          {
+            "action": "heal_increase",
+            "target": "self",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              2
+            ]
+          },
+          {
+            "action": "heal",
+            "target": "self",
+            "multiplier": 1
+          }
+        ]
+      }
+    ],
+    "resistance": [
+      25,
+      50,
+      50,
+      0,
+      75,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0,
+      100,
+      0
+    ],
+    "move_unlock_lv": {
+      "6557c8056acab9c48a6cbc61044f8013": 6,
+      "4136ef97eb794323b1b4be6510ba2849": 11,
+      "48f01a38746b87a419d83d0518075d3c": 16,
+      "7b7e0db9646df7b48b8907f2fd142cc0": 21
+    },
+    "points": {
+      "cap": {
+        "health": 8660,
+        "damage": 1750,
+        "speed": 132,
+        "armor": 15,
+        "crit": 15,
+        "critm": 135
+      },
+      "delta": {
+        "health": 40,
+        "damage": 25,
+        "speed": 1,
+        "armor": 1,
+        "crit": 1,
+        "critm": 1
+      },
+      "pcap": {
+        "health": 189,
+        "damage": 55,
+        "speed": 17,
+        "armor": 15,
+        "crit": 10,
+        "critm": 15
+      }
+    }
   },
   {
     "uuid": "draco_intrepidus",
@@ -70180,7 +70579,6 @@
     "hybrid_type": "hybrid",
     "specialty": [
       "has_special_active_ability",
-      "has_special_passive_ability",
       "has_swap_in_ability",
       "has_counter_ability",
       "priority_non_damage",
@@ -88478,6 +88876,403 @@
         }
       }
     ]
+  },
+  {
+    "uuid": "nothrocheirus",
+    "name": "Nothrocheirus",
+    "rarity": "rare",
+    "class": "fierce_resilient",
+    "size": "medium",
+    "hybrid_type": "hybrid",
+    "specialty": [
+      "has_special_active_ability",
+      "has_on_escape_ability",
+      "has_revenge_ability",
+      "has_alert_ability",
+      "priority_damage",
+      "target_all_opponents",
+      "group_attack",
+      "bypass_armor",
+      "bypass_dodge",
+      "group_bypass_dodge",
+      "bypass_alert",
+      "group_bypass_alert",
+      "shield",
+      "crit_increase",
+      "speed_increase",
+      "vulner",
+      "swap_prevent",
+      "dot"
+    ],
+    "dna_source": [
+      "none"
+    ],
+    "health": 4600,
+    "damage": 1350,
+    "speed": 110,
+    "armor": 0,
+    "crit": 15,
+    "critm": 135,
+    "version": "v3.24",
+    "description": "Hybridization gives the Nothrocheirus larger claws and the ability to digest some meat, turning a former herbivore into a pescatarian. It is commonly seen alongside freshwater rivers and lakes, which makes them more susceptible to aquatic predators.",
+    "ingredients": [
+      "nothronychus",
+      "deinocheirus"
+    ],
+    "hybrids": [],
+    "image": "https://cdn.paleo.gg/games/jwa/images/creature/nothrocheirus.png",
+    "moves": [
+      {
+        "uuid": "ot__ed08547c89834bba9a407cfa808d5053_88283c3b05ae41d8a4d8288592b05ea3__50",
+        "name": "Alert Resilient Acceleration Strike",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "effects": [
+          {
+            "action": "remove_damage_decrease",
+            "target": "self"
+          },
+          {
+            "action": "speed_increase",
+            "target": "self",
+            "multiplier": 0.1,
+            "duration": [
+              3
+            ]
+          },
+          {
+            "action": "remove_dodge",
+            "target": "fastest"
+          },
+          {
+            "action": "remove_cloak",
+            "target": "fastest"
+          },
+          {
+            "action": "remove_speed_increase",
+            "target": "fastest"
+          },
+          {
+            "action": "attack",
+            "target": "fastest",
+            "multiplier": 1
+          },
+          {
+            "action": "vulner",
+            "target": "fastest",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              1
+            ]
+          }
+        ],
+        "if_alert": {
+          "threshold": 50,
+          "priority": 0,
+          "delay": 0,
+          "cooldown": 0,
+          "effects": [
+            {
+              "action": "remove_damage_decrease",
+              "target": "self"
+            },
+            {
+              "action": "shield",
+              "target": "self",
+              "multiplier": 0.5,
+              "duration": [
+                2,
+                4
+              ]
+            },
+            {
+              "action": "remove_dodge",
+              "target": "fastest"
+            },
+            {
+              "action": "remove_cloak",
+              "target": "fastest"
+            },
+            {
+              "action": "remove_speed_increase",
+              "target": "fastest"
+            },
+            {
+              "action": "attack",
+              "target": "fastest",
+              "multiplier": 1
+            },
+            {
+              "action": "vulner",
+              "target": "fastest",
+              "multiplier": 0.5,
+              "duration": [
+                2,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "uuid": "r__057199b4f796404d95f18436b3bc4cb9_31bfc84b7cac4d52948278602e24a6c2",
+        "name": "Revenge Fierce Rampage",
+        "type": "regular",
+        "delay": 1,
+        "cooldown": 1,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/r__057199b4f796404d95f18436b3bc4cb9_31bfc84b7cac4d52948278602e24a6c2.png",
+        "effects": [
+          {
+            "action": "remove_vulner",
+            "target": "self"
+          },
+          {
+            "action": "remove_shield",
+            "target": "highest_hp"
+          },
+          {
+            "action": "remove_taunt",
+            "target": "highest_hp"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "highest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "highest_hp",
+            "multiplier": 2
+          }
+        ]
+      },
+      {
+        "uuid": "2030757f587d4b06a4e9d888368b7763",
+        "name": "Group Precise Impact",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 1,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/2030757f587d4b06a4e9d888368b7763.png",
+        "effects": [
+          {
+            "action": "bypass_alert",
+            "target": "all_opponents"
+          },
+          {
+            "action": "bypass_dodge",
+            "target": "all_opponents"
+          },
+          {
+            "action": "attack",
+            "target": "all_opponents",
+            "multiplier": 1.5
+          }
+        ]
+      },
+      {
+        "uuid": "3258c1152ff01b74e929dd46373665e6",
+        "name": "Critical Obstruction",
+        "type": "on_escape",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/on_escape_critical_buff.png",
+        "effects": [
+          {
+            "action": "crit_increase",
+            "target": "self",
+            "multiplier": 0.3,
+            "duration": [
+              2,
+              2
+            ]
+          },
+          {
+            "action": "swap_prevent",
+            "target": "escapee",
+            "duration": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "resistance": [
+      25,
+      25,
+      75,
+      0,
+      80,
+      0,
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "uuid": "nothronychus",
+    "name": "Nothronychus",
+    "rarity": "common",
+    "class": "wild_card",
+    "size": "medium",
+    "hybrid_type": "non_hybrid",
+    "specialty": [
+      "has_special_active_ability",
+      "has_alert_ability",
+      "priority_damage",
+      "shield",
+      "damage_decrease",
+      "vulner",
+      "dot"
+    ],
+    "dna_source": [
+      "sanctuary",
+      "none"
+    ],
+    "health": 4350,
+    "damage": 1075,
+    "speed": 107,
+    "armor": 0,
+    "crit": 20,
+    "critm": 130,
+    "version": "v3.24",
+    "description": "Originally discovered near the border of Arizona and New Mexico, Nothronychus is classified as a Therizinosaurid. It uses its lengthy claws to bring leaves that are out of reach of its otherwise lengthy neck, and if need be, pierce through predators’ skin as a distraction before fleeing.",
+    "ingredients": [],
+    "hybrids": [
+      "nothrocheirus"
+    ],
+    "image": "https://cdn.paleo.gg/games/jwa/images/creature/nothronychus.png",
+    "moves": [
+      {
+        "uuid": "ot__b74f6ebf7891475cb169d1c7134fbae2_67faf1d0de3740cbb8830ba77a4dc36b__50",
+        "name": "Alert Resilient Shielded Strike",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "effects": [
+          {
+            "action": "remove_damage_decrease",
+            "target": "self"
+          },
+          {
+            "action": "remove_dodge",
+            "target": "fastest"
+          },
+          {
+            "action": "remove_cloak",
+            "target": "fastest"
+          },
+          {
+            "action": "remove_speed_increase",
+            "target": "fastest"
+          },
+          {
+            "action": "attack",
+            "target": "fastest",
+            "multiplier": 1
+          },
+          {
+            "action": "vulner",
+            "target": "fastest",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              1
+            ]
+          }
+        ],
+        "if_alert": {
+          "threshold": 50,
+          "priority": 1,
+          "delay": 0,
+          "cooldown": 0,
+          "effects": [
+            {
+              "action": "remove_damage_decrease",
+              "target": "self"
+            },
+            {
+              "action": "remove_dodge",
+              "target": "fastest"
+            },
+            {
+              "action": "remove_cloak",
+              "target": "fastest"
+            },
+            {
+              "action": "remove_speed_increase",
+              "target": "fastest"
+            },
+            {
+              "action": "attack",
+              "target": "fastest",
+              "multiplier": 1
+            },
+            {
+              "action": "vulner",
+              "target": "fastest",
+              "multiplier": 0.5,
+              "duration": [
+                2,
+                1
+              ]
+            },
+            {
+              "action": "shield",
+              "target": "self",
+              "multiplier": 0.5,
+              "duration": [
+                2,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "uuid": "f47d7fed6ca1ec14883e335dd58e13fe",
+        "name": "Distressing Impact",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/f47d7fed6ca1ec14883e335dd58e13fe.png",
+        "effects": [
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1.5
+          },
+          {
+            "action": "dot",
+            "target": "highest_dmg",
+            "multiplier": 0.2,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      }
+    ],
+    "resistance": []
   },
   {
     "uuid": "nundasuchus",
@@ -115131,7 +115926,6 @@
     "size": "small",
     "hybrid_type": "super_hybrid",
     "specialty": [
-      "has_special_active_ability",
       "has_swap_in_ability",
       "has_counter_ability",
       "priority_non_damage",

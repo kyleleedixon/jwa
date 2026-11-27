@@ -1,5 +1,29 @@
 [
   {
+    "date": "2026-11-27",
+    "version": "2026-11-26",
+    "changes": [
+      {
+        "type": "new",
+        "uuid": "dolores_toy",
+        "name": "Dolores Toy",
+        "rarity": "omega"
+      },
+      {
+        "type": "new",
+        "uuid": "nothrocheirus",
+        "name": "Nothrocheirus",
+        "rarity": "rare"
+      },
+      {
+        "type": "new",
+        "uuid": "nothronychus",
+        "name": "Nothronychus",
+        "rarity": "common"
+      }
+    ]
+  },
+  {
     "date": "2026-11-18",
     "version": "2026-11-17",
     "changes": [
