@@ -1,5 +1,26 @@
 [
   {
+    "date": "2026-12-07",
+    "version": "2026-12-06",
+    "changes": [
+      {
+        "type": "updated",
+        "uuid": "mortem_rex",
+        "name": "Mortem Rex",
+        "stats": {
+          "health": [
+            4950,
+            5400
+          ],
+          "damage": [
+            2000,
+            2150
+          ]
+        }
+      }
+    ]
+  },
+  {
     "date": "2026-11-27",
     "version": "2026-11-26",
     "changes": [

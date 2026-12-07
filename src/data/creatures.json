@@ -17592,6 +17592,106 @@
           "type": "moves_reactive",
           "value": "ra__f7d70492160ec9648af1b8d8a3407e4e"
         }
+      },
+      {
+        "cost": 350,
+        "req": [
+          [
+            "catalyst_minor",
+            920
+          ],
+          [
+            "catalyst",
+            1680
+          ],
+          [
+            "catalyst_major",
+            730
+          ],
+          [
+            "coins",
+            400000
+          ]
+        ],
+        "rwd": {
+          "type": "speed",
+          "value": 2
+        }
+      },
+      {
+        "cost": 400,
+        "req": [
+          [
+            "catalyst_minor",
+            920
+          ],
+          [
+            "catalyst",
+            1680
+          ],
+          [
+            "catalyst_major",
+            730
+          ],
+          [
+            "coins",
+            450000
+          ]
+        ],
+        "rwd": {
+          "type": "boost_max",
+          "value": 2
+        }
+      },
+      {
+        "cost": 450,
+        "req": [
+          [
+            "catalyst_minor",
+            1100
+          ],
+          [
+            "catalyst",
+            2010
+          ],
+          [
+            "catalyst_major",
+            880
+          ],
+          [
+            "coins",
+            500000
+          ]
+        ],
+        "rwd": {
+          "type": "damage",
+          "value": 110
+        }
+      },
+      {
+        "cost": 500,
+        "req": [
+          [
+            "catalyst_minor",
+            1100
+          ],
+          [
+            "catalyst",
+            2010
+          ],
+          [
+            "catalyst_major",
+            880
+          ],
+          [
+            "coins",
+            550000
+          ]
+        ],
+        "rwd": {
+          "type": "health",
+          "value": 110
+        }
       }
     ]
   },
@@ -63285,7 +63385,7 @@
     ],
     "dna_source": [
       "sanctuary",
-      "none"
+      "short_range"
     ],
     "health": 3500,
     "damage": 1550,
@@ -66848,7 +66948,7 @@
             1540
           ],
           [
-            "catalyst_major",
+            "catalyst",
             1020
           ]
         ],
@@ -85900,20 +86000,24 @@
       "target_team",
       "target_all_opponents",
       "group_attack",
-      "rend",
       "bypass_armor",
       "group_bypass_armor",
+      "bypass_alert",
+      "group_bypass_alert",
       "damage_increase",
       "group_damage_increase",
+      "hot_contextual",
       "swap_prevent",
       "resistance_decrease_all",
+      "daze",
+      "group_daze",
       "heal"
     ],
     "dna_source": [
       "raid"
     ],
-    "health": 4950,
-    "damage": 2000,
+    "health": 5400,
+    "damage": 2150,
     "speed": 108,
     "armor": 10,
     "crit": 40,
@@ -85925,13 +86029,13 @@
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/mortem_rex.png",
     "moves": [
       {
-        "uuid": "ot__e0d98b8264dc53f4c8179c5ba9e64f5b_e7e4888e8ec302a4e84a6e9559fd99b9__50",
-        "name": "Alert Fatal Strike",
+        "uuid": "a254ac8c6081e6549937adc575c60495",
+        "name": "Group Fierce Strike",
         "type": "regular",
         "delay": 0,
         "cooldown": 0,
         "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/attack_rending_cleanse_vulnerable.png",
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/fierce_strike_bypass_shield_scrub_cleanse.png",
         "effects": [
           {
             "action": "remove_vulner",
@@ -85939,50 +86043,33 @@
           },
           {
             "action": "remove_shield",
-            "target": "lowest_hp"
+            "target": "all_opponents"
+          },
+          {
+            "action": "remove_taunt",
+            "target": "all_opponents"
+          },
+          {
+            "action": "bypass_alert",
+            "target": "all_opponents"
           },
           {
             "action": "bypass_armor",
-            "target": "lowest_hp"
+            "target": "all_opponents"
           },
           {
             "action": "attack",
-            "target": "lowest_hp",
+            "target": "all_opponents",
             "multiplier": 1
           }
-        ],
-        "if_alert": {
-          "threshold": 50,
-          "priority": 0,
-          "delay": 0,
-          "cooldown": 0,
-          "effects": [
-            {
-              "action": "remove_all_neg",
-              "target": "self"
-            },
-            {
-              "action": "remove_shield",
-              "target": "lowest_hp"
-            },
-            {
-              "action": "bypass_armor",
-              "target": "lowest_hp"
-            },
-            {
-              "action": "rend",
-              "target": "lowest_hp",
-              "multiplier": 0.6
-            }
-          ]
-        }
+        ]
       },
       {
         "uuid": "2efbac9190e0c2142a5aeee211a8d5e2",
         "name": "Afflicting Lockdown Impact",
         "type": "regular",
         "delay": 0,
-        "cooldown": 3,
+        "cooldown": 2,
         "priority": 0,
         "icon": "https://cdn.paleo.gg/games/images/move/regular/2efbac9190e0c2142a5aeee211a8d5e2.png",
         "effects": [
@@ -86033,49 +86120,102 @@
         ]
       },
       {
-        "uuid": "dc31f1039d2db1845b09463fe11da900",
-        "name": "Fierce Rampage",
+        "uuid": "ot__b2ca97568e8c409d85bbdc636560413f_3ac73c234d9c4a0685dca999521ad9c8__50",
+        "name": "Alert Devouring Fierce Rampage",
         "type": "regular",
         "delay": 1,
         "cooldown": 1,
         "priority": 0,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/fierce_rampage_bypass_shield_scrub_cleanse.png",
         "effects": [
           {
-            "action": "remove_vulner",
-            "target": "self"
-          },
-          {
             "action": "remove_shield",
-            "target": "highest_hp"
-          },
-          {
-            "action": "remove_taunt",
-            "target": "highest_hp"
+            "target": "lowest_hp"
           },
           {
             "action": "bypass_armor",
-            "target": "highest_hp"
+            "target": "lowest_hp"
           },
           {
             "action": "attack",
-            "target": "highest_hp",
+            "target": "lowest_hp",
             "multiplier": 2
+          },
+          {
+            "action": "hot_contextual",
+            "target": "self",
+            "multiplier": 0.6,
+            "duration": [
+              3
+            ]
+          },
+          {
+            "action": "remove_taunt",
+            "target": "lowest_hp"
+          },
+          {
+            "action": "remove_vulner",
+            "target": "self"
           }
-        ]
+        ],
+        "if_alert": {
+          "threshold": 50,
+          "priority": 1,
+          "delay": 1,
+          "cooldown": 2,
+          "effects": [
+            {
+              "action": "remove_shield",
+              "target": "lowest_hp"
+            },
+            {
+              "action": "bypass_armor",
+              "target": "lowest_hp"
+            },
+            {
+              "action": "attack",
+              "target": "lowest_hp",
+              "multiplier": 2.5
+            },
+            {
+              "action": "hot_contextual",
+              "target": "self",
+              "multiplier": 0.75,
+              "duration": [
+                2
+              ]
+            },
+            {
+              "action": "remove_taunt",
+              "target": "lowest_hp"
+            },
+            {
+              "action": "remove_vulner",
+              "target": "self"
+            }
+          ]
+        }
       },
       {
-        "uuid": "3648a66dc38fe004794af098e999d757",
-        "name": "Roar",
+        "uuid": "74370fe87368496aa5065c6def591d72",
+        "name": "Dazing Roar",
         "type": "regular",
         "delay": 0,
         "cooldown": 2,
         "priority": 1,
-        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/bypass_shield_damage_buff_strike.png",
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/74370fe87368496aa5065c6def591d72.png",
         "effects": [
           {
             "action": "remove_shield",
             "target": "all_opponents"
+          },
+          {
+            "action": "damage_increase",
+            "target": "team",
+            "multiplier": 0.5,
+            "duration": [
+              3,
+              2
+            ]
           },
           {
             "action": "bypass_armor",
@@ -86087,11 +86227,10 @@
             "multiplier": 1
           },
           {
-            "action": "damage_increase",
-            "target": "team",
-            "multiplier": 0.5,
+            "action": "daze",
+            "target": "all_opponents",
             "duration": [
-              3,
+              2,
               2
             ]
           }
@@ -86118,14 +86257,14 @@
       0,
       50,
       0,
-      0,
+      50,
       100,
       100,
       75,
       0,
       100,
       0,
-      0,
+      100,
       0,
       0
     ],
@@ -86229,6 +86368,106 @@
         "rwd": {
           "type": "moves_reactive",
           "value": "ra__4bb26a2dc5549d04f92b6f112460ae99"
+        }
+      },
+      {
+        "cost": 350,
+        "req": [
+          [
+            "catalyst_minor",
+            920
+          ],
+          [
+            "catalyst",
+            1680
+          ],
+          [
+            "catalyst_major",
+            730
+          ],
+          [
+            "coins",
+            400000
+          ]
+        ],
+        "rwd": {
+          "type": "speed",
+          "value": 2
+        }
+      },
+      {
+        "cost": 400,
+        "req": [
+          [
+            "catalyst_minor",
+            920
+          ],
+          [
+            "catalyst",
+            1680
+          ],
+          [
+            "catalyst_major",
+            730
+          ],
+          [
+            "coins",
+            450000
+          ]
+        ],
+        "rwd": {
+          "type": "boost_max",
+          "value": 2
+        }
+      },
+      {
+        "cost": 450,
+        "req": [
+          [
+            "catalyst_minor",
+            1100
+          ],
+          [
+            "catalyst",
+            2010
+          ],
+          [
+            "catalyst_major",
+            880
+          ],
+          [
+            "coins",
+            500000
+          ]
+        ],
+        "rwd": {
+          "type": "damage",
+          "value": 110
+        }
+      },
+      {
+        "cost": 500,
+        "req": [
+          [
+            "catalyst_minor",
+            1100
+          ],
+          [
+            "catalyst",
+            2010
+          ],
+          [
+            "catalyst_major",
+            880
+          ],
+          [
+            "coins",
+            550000
+          ]
+        ],
+        "rwd": {
+          "type": "health",
+          "value": 110
         }
       }
     ]
@@ -89135,7 +89374,7 @@
     ],
     "dna_source": [
       "sanctuary",
-      "none"
+      "park"
     ],
     "health": 4350,
     "damage": 1075,
