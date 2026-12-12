@@ -1,5 +1,17 @@
 [
   {
+    "date": "2026-12-12",
+    "version": "2026-12-11",
+    "changes": [
+      {
+        "type": "new",
+        "uuid": "arsionotops",
+        "name": "Arsionotops",
+        "rarity": "unique"
+      }
+    ]
+  },
+  {
     "date": "2026-12-07",
     "version": "2026-12-06",
     "changes": [
