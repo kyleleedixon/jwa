@@ -19603,6 +19603,461 @@
     ]
   },
   {
+    "uuid": "arsicosaurus_lux",
+    "name": "Arsicosaurus Lux",
+    "rarity": "apex",
+    "class": "fierce_resilient",
+    "size": "medium",
+    "hybrid_type": "mega_hybrid",
+    "specialty": [
+      "has_special_active_ability",
+      "has_swap_in_ability",
+      "has_counter_ability",
+      "priority_damage",
+      "target_team",
+      "target_all_opponents",
+      "group_attack",
+      "heal",
+      "stun",
+      "bypass_armor",
+      "group_bypass_armor",
+      "bypass_dodge",
+      "bypass_alert",
+      "group_bypass_alert",
+      "shield",
+      "group_shield",
+      "taunt",
+      "damage_decrease",
+      "speed_decrease",
+      "heal_decrease",
+      "group_heal_decrease",
+      "vulner",
+      "dot",
+      "daze"
+    ],
+    "dna_source": [
+      "none"
+    ],
+    "health": 5200,
+    "damage": 1500,
+    "speed": 121,
+    "armor": 25,
+    "crit": 20,
+    "critm": 125,
+    "version": "v3.24",
+    "description": "Arsicosaurus Lux is a gregarious animal that can bridge both Arsionotops and Styracosaurus Lux into one herd, a fact that baffles scientists to this day! The bioluminescence helps scare off predators as they can never be too sure how many are part of the herd they are chasing.",
+    "ingredients": [
+      "arsionotops",
+      "styracosaurus_lux"
+    ],
+    "hybrids": [],
+    "image": "https://cdn.paleo.gg/games/jwa/images/creature/arsicosaurus_lux.png",
+    "moves": [
+      {
+        "uuid": "60a66f5a83114238a7a7bb4bd73fde14",
+        "name": "Group Virulent Strike",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/60a66f5a83114238a7a7bb4bd73fde14.png",
+        "effects": [
+          {
+            "action": "shield",
+            "target": "team",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              2
+            ]
+          },
+          {
+            "action": "taunt",
+            "target": "self",
+            "duration": [
+              1
+            ]
+          },
+          {
+            "action": "heal_decrease",
+            "target": "all_opponents",
+            "multiplier": 0.5,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "remove_cloak",
+            "target": "all_opponents"
+          },
+          {
+            "action": "remove_dodge",
+            "target": "all_opponents"
+          },
+          {
+            "action": "remove_shield",
+            "target": "all_opponents"
+          },
+          {
+            "action": "bypass_alert",
+            "target": "all_opponents"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "all_opponents"
+          },
+          {
+            "action": "attack",
+            "target": "all_opponents",
+            "multiplier": 1
+          }
+        ]
+      },
+      {
+        "uuid": "d8a9a7c8b37e75643b6e648a1a288caa",
+        "name": "Goring Charge",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/strike_wound_stun.png",
+        "effects": [
+          {
+            "action": "stun",
+            "target": "highest_hp",
+            "duration": [
+              1
+            ]
+          },
+          {
+            "action": "bypass_dodge",
+            "target": "highest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "highest_hp",
+            "multiplier": 1.5
+          },
+          {
+            "action": "dot",
+            "target": "highest_hp",
+            "multiplier": 0.33,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "639fa52ddfcc61f4fa2c85b4c3d1e796",
+        "name": "Rooted Instant Dazing Trample",
+        "type": "regular",
+        "delay": 0,
+        "cooldown": 2,
+        "priority": 1,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/639fa52ddfcc61f4fa2c85b4c3d1e796.png",
+        "effects": [
+          {
+            "action": "swap_prevent",
+            "target": "self",
+            "duration": [
+              1
+            ]
+          },
+          {
+            "action": "daze",
+            "target": "highest_dmg",
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "attack",
+            "target": "highest_dmg",
+            "multiplier": 1.5
+          },
+          {
+            "action": "damage_decrease",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "vulner",
+            "target": "highest_dmg",
+            "multiplier": 0.5,
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "611447ddd12fb8847b10ecd48da44cbb",
+        "name": "Instant Fierce Rampage",
+        "type": "regular",
+        "delay": 1,
+        "cooldown": 1,
+        "priority": 1,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/rampage_bypass_taunt_cleanse.png",
+        "effects": [
+          {
+            "action": "remove_vulner",
+            "target": "self"
+          },
+          {
+            "action": "remove_shield",
+            "target": "highest_hp"
+          },
+          {
+            "action": "remove_taunt",
+            "target": "highest_hp"
+          },
+          {
+            "action": "bypass_armor",
+            "target": "highest_hp"
+          },
+          {
+            "action": "attack",
+            "target": "highest_hp",
+            "multiplier": 2
+          }
+        ]
+      },
+      {
+        "uuid": "e6eec8108ee130646ad7f687964718cd",
+        "name": "Dispiriting Vulnerability",
+        "type": "counter",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/e6eec8108ee130646ad7f687964718cd.png",
+        "effects": [
+          {
+            "action": "heal",
+            "target": "self",
+            "multiplier": 0.5
+          },
+          {
+            "action": "speed_decrease",
+            "target": "attacker",
+            "multiplier": 0.5,
+            "duration": [
+              2
+            ]
+          },
+          {
+            "action": "damage_decrease",
+            "target": "attacker",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              4
+            ]
+          },
+          {
+            "action": "vulner",
+            "target": "attacker",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "2968ae2472147094b8f20fe64fc6b0d5",
+        "name": "Swap In Resilient Strike",
+        "type": "swap_in",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/jwa/images/move/icon/swap_in_definite_resilient_vulnerable.png",
+        "effects": [
+          {
+            "action": "remove_damage_decrease",
+            "target": "self"
+          },
+          {
+            "action": "remove_dodge",
+            "target": "fastest"
+          },
+          {
+            "action": "remove_speed_increase",
+            "target": "fastest"
+          },
+          {
+            "action": "remove_cloak",
+            "target": "fastest"
+          },
+          {
+            "action": "attack",
+            "target": "fastest",
+            "multiplier": 1
+          },
+          {
+            "action": "vulner",
+            "target": "fastest",
+            "multiplier": 0.5,
+            "duration": [
+              2,
+              1
+            ]
+          },
+          {
+            "action": "swap_prevent",
+            "target": "self",
+            "duration": [
+              2
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "ra__00433db3e55ca6d40916b0cd0c8a3425",
+        "name": "Enhancement",
+        "type": "reactive",
+        "delay": 0,
+        "cooldown": 0,
+        "priority": 0,
+        "icon": "https://cdn.paleo.gg/games/images/move/regular/ra__00433db3e55ca6d40916b0cd0c8a3425.png",
+        "effects": [
+          {
+            "action": "dot",
+            "target": "highest_hp",
+            "multiplier": 0.334,
+            "duration": [
+              1
+            ]
+          }
+        ]
+      }
+    ],
+    "resistance": [
+      0,
+      50,
+      100,
+      0,
+      100,
+      100,
+      100,
+      100,
+      75,
+      75,
+      25,
+      0,
+      0
+    ],
+    "enhancements": [
+      {
+        "cost": 100,
+        "req": [
+          [
+            "catalyst_minor",
+            360
+          ],
+          [
+            "coins",
+            150000
+          ]
+        ],
+        "rwd": {
+          "type": "speed",
+          "value": 2
+        }
+      },
+      {
+        "cost": 150,
+        "req": [
+          [
+            "catalyst_minor",
+            1300
+          ],
+          [
+            "catalyst",
+            430
+          ],
+          [
+            "coins",
+            200000
+          ]
+        ],
+        "rwd": {
+          "type": "health",
+          "value": 110
+        }
+      },
+      {
+        "cost": 200,
+        "req": [
+          [
+            "catalyst_minor",
+            1080
+          ],
+          [
+            "catalyst",
+            1620
+          ],
+          [
+            "coins",
+            250000
+          ]
+        ],
+        "rwd": {
+          "type": "boost_max",
+          "value": 2
+        }
+      },
+      {
+        "cost": 250,
+        "req": [
+          [
+            "catalyst",
+            1940
+          ],
+          [
+            "catalyst_major",
+            650
+          ],
+          [
+            "coins",
+            300000
+          ]
+        ],
+        "rwd": {
+          "type": "damage",
+          "value": 110
+        }
+      },
+      {
+        "cost": 300,
+        "req": [
+          [
+            "catalyst",
+            1020
+          ],
+          [
+            "catalyst_major",
+            1540
+          ],
+          [
+            "coins",
+            400000
+          ]
+        ],
+        "rwd": {
+          "type": "moves_reactive",
+          "value": "ra__00433db3e55ca6d40916b0cd0c8a3425"
+        }
+      }
+    ]
+  },
+  {
     "uuid": "arsinoitherium",
     "name": "Arsinoitherium",
     "rarity": "rare",
@@ -20000,7 +20455,6 @@
     "hybrid_type": "super_hybrid",
     "specialty": [
       "has_special_active_ability",
-      "has_special_passive_ability",
       "has_on_escape_ability",
       "has_counter_ability",
       "priority_damage",
@@ -20043,7 +20497,9 @@
       "arsionosaurus",
       "centroceratops"
     ],
-    "hybrids": [],
+    "hybrids": [
+      "arsicosaurus_lux"
+    ],
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/arsionotops.png",
     "moves": [
       {
@@ -128991,7 +129447,6 @@
     "size": "medium",
     "hybrid_type": "non_hybrid",
     "specialty": [
-      "has_special_active_ability",
       "has_swap_in_ability",
       "priority_damage",
       "priority_non_damage",
@@ -129019,6 +129474,7 @@
     "description": "The bioluminescence of the Styracosaurus lux's crest is caused by bony tubercles of the skull that shine through the skin! It is believed that, like some modern chameleons, this light effect is used for communication in the darkness among members of the species.",
     "ingredients": [],
     "hybrids": [
+      "arsicosaurus_lux",
       "draco_lux"
     ],
     "image": "https://cdn.paleo.gg/games/jwa/images/creature/styracosaurus_lux.png",
