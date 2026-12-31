@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-12-31",
+    "version": "2026-12-30",
+    "changes": [
+      {
+        "type": "new",
+        "uuid": "ticinochops",
+        "name": "Ticinochops",
+        "rarity": "legendary"
+      },
+      {
+        "type": "new",
+        "uuid": "ticinosuchus",
+        "name": "Ticinosuchus",
+        "rarity": "rare"
+      },
+      {
+        "type": "updated",
+        "uuid": "arsicosaurus_lux",
+        "name": "Arsicosaurus Lux",
+        "stats": {
+          "health": [
+            5200,
+            5300
+          ],
+          "damage": [
+            1500,
+            1550
+          ]
+        }
+      }
+    ]
+  },
+  {
     "date": "2026-12-17",
     "version": "2026-12-17",
     "changes": [
